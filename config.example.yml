@@ -1,0 +1,63 @@
+# Art Scanner Configuration
+# Copy this file to config.yml and adjust settings as needed
+
+scanner:
+  # Scanner device name (use 'scanimage -L' to list available devices)
+  # Use "auto" to auto-detect, or specify exact device like "canon_dr:libusb:001:016"
+  # For Canon P-215II, you can use "canon_dr:libusb" to select first Canon USB scanner
+  device: "canon_dr:libusb"
+
+  # Scan settings
+  mode: "Color"  # Options: Color, Gray, Lineart
+  resolution: 300  # DPI (150, 300, 600)
+  format: "jpeg"  # Options: jpeg, png, tiff
+
+  # JPEG quality (1-100, only used if format is jpeg)
+  jpeg_quality: 95
+
+output:
+  # Local directory where scans are saved
+  local_dir: "/home/scanner/scans"
+
+  # Filename pattern (supports: {date}, {time}, {timestamp})
+  filename_pattern: "artwork_{timestamp}"
+
+  # Keep local copies after upload
+  keep_local: true
+
+# Network upload settings (optional)
+network:
+  enabled: false
+
+  # SMB/CIFS share settings
+  smb:
+    enabled: false
+    host: "192.168.1.100"
+    share: "artwork"
+    path: "kids_art"
+    username: "user"
+    password: "password"
+
+  # Alternative: SCP/SFTP upload
+  scp:
+    enabled: false
+    host: "192.168.1.100"
+    path: "/mnt/artwork"
+    username: "user"
+    # Use SSH key authentication (recommended)
+    key_file: "/home/scanner/.ssh/id_rsa"
+
+# Logging
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+  file: "/home/scanner/scanner.log"
+  max_size_mb: 10
+  backup_count: 3
+
+# Keyboard settings
+keyboard:
+  # Trigger key for scanning (use evdev key name, e.g., "KEY_1", "KEY_SPACE", "KEY_ENTER")
+  trigger_key: "KEY_SPACE"
+
+  # Debounce time in seconds (prevents accidental double-scans)
+  debounce: 2.0

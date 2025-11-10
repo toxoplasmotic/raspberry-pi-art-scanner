@@ -1,0 +1,30 @@
+# Configuration file with credentials
+config.yml
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+
+# Logs
+*.log
+
+# Scanned images
+scans/
+*.jpg
+*.jpeg
+*.png
+*.tiff
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

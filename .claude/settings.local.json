@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmd.exe:*)",
+      "Bash(where:*)",
+      "Bash(chmod:*)",
+      "Bash(./deploy.sh)",
+      "Bash(ping:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
